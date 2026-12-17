@@ -1,13 +1,17 @@
 package pages;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ProductsPage {
 
     WebDriver driver;
+    WebDriverWait wait;
 
     By pageTitle = By.className("title");
     By productItems = By.className("inventory_item");
@@ -18,22 +22,24 @@ public class ProductsPage {
 
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     public String getTitle() {
-        return driver.findElement(pageTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle)).getText();
     }
 
     public int getProductCount() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(productItems));
         return driver.findElements(productItems).size();
     }
 
     public void addBackpackToCart() {
-        driver.findElement(addBackpack).click();
+        wait.until(ExpectedConditions.elementToBeClickable(addBackpack)).click();
     }
 
     public void removeBackpackFromCart() {
-        driver.findElement(removeBackpack).click();
+        wait.until(ExpectedConditions.elementToBeClickable(removeBackpack)).click();
     }
 
     public int getCartCount() {
@@ -45,6 +51,6 @@ public class ProductsPage {
     }
 
     public void openCart() {
-        driver.findElement(cartLink).click();
+        wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
     }
 }
