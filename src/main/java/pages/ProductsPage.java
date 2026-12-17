@@ -14,6 +14,7 @@ public class ProductsPage {
     By addBackpack = By.id("add-to-cart-sauce-labs-backpack");
     By removeBackpack = By.id("remove-sauce-labs-backpack");
     By cartBadge = By.className("shopping_cart_badge");
+    By cartLink = By.className("shopping_cart_link");
 
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
@@ -41,5 +42,9 @@ public class ProductsPage {
             return 0;
         }
         return Integer.parseInt(driver.findElement(cartBadge).getText());
+    }
+
+    public void openCart() {
+        driver.findElement(cartLink).click();
     }
 }
