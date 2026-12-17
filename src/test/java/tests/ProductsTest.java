@@ -1,25 +1,18 @@
 package tests;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import pages.LoginPage;
 import pages.ProductsPage;
 
-public class ProductsTest {
+public class ProductsTest extends BaseTest {
 
-    WebDriver driver;
     ProductsPage productsPage;
 
     @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("https://www.saucedemo.com");
+    public void initPages() {
         new LoginPage(driver).login("standard_user", "secret_sauce");
         productsPage = new ProductsPage(driver);
     }
@@ -41,10 +34,5 @@ public class ProductsTest {
         productsPage.addBackpackToCart();
         productsPage.removeBackpackFromCart();
         Assert.assertEquals(productsPage.getCartCount(), 0);
-    }
-
-    @AfterMethod
-    public void tearDown() {
-        driver.quit();
     }
 }

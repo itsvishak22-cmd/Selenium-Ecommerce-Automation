@@ -1,24 +1,17 @@
 package tests;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import pages.LoginPage;
 
-public class LoginTest {
+public class LoginTest extends BaseTest {
 
-    WebDriver driver;
     LoginPage loginPage;
 
     @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("https://www.saucedemo.com");
+    public void initPages() {
         loginPage = new LoginPage(driver);
     }
 
@@ -33,9 +26,4 @@ public class LoginTest {
         loginPage.login("standard_user", "wrong_pass");
         Assert.assertTrue(loginPage.getErrorMessage().contains("do not match"));
     }
-
-    @AfterMethod
-    public void tearDown() {
-        driver.quit();
-    }
-}
+}						
